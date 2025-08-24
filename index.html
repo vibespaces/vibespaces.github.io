@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>vibespaces</title>
+  <meta name="description" content="vibespaces — progressive workspaces for safe and effective vibe coding." />
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial;color:var(--fg);background:var(--bg);}
+    a{color:var(--link);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    :root{
+      --radius:16px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --glass:rgba(255,255,255,.06);
+      --muted:rgba(255,255,255,.6);
+      --grid:#ffffff10;
+      --bg: #0b0f17;
+      --fg: #e7ebff;
+      --link:#86b6ff;
+      --accent1:#ff4bd1;
+      --accent2:#4de0ff;
+      --accent3:#ffe24d;
+      --glow:0 0 8px var(--accent1), 0 0 20px var(--accent2), 0 0 30px var(--accent3);
+    }
+
+    .wrap{max-width:1080px;margin:0 auto;padding:28px}
+    header{position:sticky;top:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));backdrop-filter:saturate(140%) blur(8px);z-index:9}
+    .nav{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+    .badge{font-size:12px;padding:4px 8px;border-radius:999px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:black;font-weight:700}
+
+    .hero{position:relative;overflow:hidden;border-radius:var(--radius);padding:48px;margin-top:18px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.03));box-shadow:var(--shadow);}
+    .hero-inner{position:relative;padding:36px;border:1px solid var(--grid);border-radius:var(--radius);background:radial-gradient(80% 60% at 50% 0%, rgba(255,255,255,.06), rgba(255,255,255,0));}
+    .scanlines::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0px, rgba(255,255,255,.03) 1px, transparent 1px, transparent 3px);mix-blend-mode:overlay;pointer-events:none}
+
+    .grid{position:absolute;inset:-40px -40px 0 -40px;background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);background-size:40px 40px;transform:perspective(700px) rotateX(55deg) translateY(40%);transform-origin:top;animation:moveGrid 20s linear infinite;}
+    @keyframes moveGrid{from{background-position:0 0,0 0;}to{background-position:0 40px,40px 0;}}
+
+    .sun{position:absolute;left:50%;top:0;transform:translate(-50%,-30%);width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 50% 60%, var(--accent3), transparent 60%), conic-gradient(from 210deg, var(--accent1), var(--accent2), var(--accent3), var(--accent1));filter:blur(18px);opacity:.4;}
+
+    h1{font-size:clamp(28px,6vw,56px);margin:0 0 10px 0;line-height:1.08;animation:glowShift 8s linear infinite;background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3),var(--accent1));background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    @keyframes glowShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+    .subtitle{font-size:clamp(14px,2.6vw,18px);color:var(--muted);max-width:68ch}
+
+    .terminal{margin-top:22px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--grid);overflow:hidden;box-shadow:var(--shadow)}
+    .term-top{display:flex;gap:8px;align-items:center;padding:10px 12px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-bottom:1px solid var(--grid)}
+    .dot{width:10px;height:10px;border-radius:999px}
+    .r{background:#ff5f56}.y{background:#ffbd2e}.g{background:#27c93f}
+    pre{margin:0;padding:16px 18px;white-space:pre-wrap;word-break:break-word;color:#b6c7ff}
+    code{font-family:monospace}
+
+    .features{margin-top:34px}
+    .features h2{margin:0 0 10px 0}
+    .features ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+    .features li{padding:12px 14px;border:1px dashed var(--grid);border-radius:12px;background:rgba(255,255,255,.03)}
+    .features strong{color:var(--accent2)}
+
+    .cta{margin:34px 0 20px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--grid);background:linear-gradient(180deg,var(--glass),transparent);padding:12px 16px;border-radius:12px;color:var(--fg);font-weight:600;cursor:pointer}
+    .btn.primary{border-color:transparent;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:black;}
+
+    footer{opacity:.8;border-top:1px solid var(--grid);padding:18px 0;margin-top:24px;font-size:14px}
+  </style>
+</head>
+<body class="scanlines">
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="6" y="10" width="52" height="36" rx="4" stroke="var(--accent1)" fill="none" stroke-width="3"/>
+          <rect x="2" y="18" width="44" height="34" rx="4" stroke="var(--accent2)" fill="none" opacity=".5"/>
+          <circle cx="16" cy="26" r="3" fill="var(--accent1)"/>
+        </svg>
+        <span>vibespaces</span>
+        <span class="badge">alpha</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="grid" aria-hidden="true"></div>
+      <div class="sun" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1>vibevm</h1>
+        <p class="subtitle">
+          A purpose‑built container for <strong>vibe coding</strong> that <strong>protects your machine</strong> and <strong>codebase</strong> while <strong>keeping agents laser‑focused</strong> by exposing only what’s needed when it's needed.
+        </p>
+
+        <div class="terminal">
+          <div class="term-top"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span style="margin-left:8px">/usr/local/bin/vibevm</span></div>
+          <pre><code id="termText"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <h2>Planned features</h2>
+      <ul>
+        <li><strong>Lean environments</strong> with dynamic dependency loading for AI agents.</li>
+        <li><strong>Shadowed merging</strong> of read‑only dependencies and writable changes.</li>
+        <li><strong>Enforced command restrictions</strong> for secure agent operations.</li>
+        <li><strong>Isolated runners</strong> for dev workflows without full codebase exposure.</li>
+        <li><strong>Automatic checkpoints</strong> for time‑travel debugging.</li>
+        <li><strong>Non‑disruptive notifications</strong> for agents.</li>
+        <li><strong>Pause &amp; resume</strong> agent states seamlessly.</li>
+        <li><strong>Custom overrides</strong> for native agent tooling.</li>
+        <li><strong>Visualize</strong> agent context dynamics.</li>
+        <li><strong>Prune</strong> stale info to keep contexts lean.</li>
+        <li><strong>Fixed references</strong> for consistent guidance.</li>
+        <li><strong>On‑the‑fly augmentations</strong>.</li>
+        <li><strong>Graceful urgent notifications</strong>.</li>
+        <li><strong>Flags scratch code</strong> for workspace hygiene.</li>
+        <li><strong>Ensure continuity</strong> across changes.</li>
+      </ul>
+    </section>
+
+    <section class="cta">
+      <button class="btn primary" id="githubBtn">★ Star on GitHub</button>
+      <span class="muted">vibespaces.github.io • made for vibes, built for safety</span>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> vibespaces. MIT‑friendly vibes.</div>
+    </footer>
+  </main>
+
+  <script>
+    // Terminal typing animation
+    const termText = document.getElementById("termText");
+    const content = `$ vibevm run --scope src/agents/search --readonly deps/ --allow \"node,git,curl\"\n▸ mounting read‑only layers: deps/, toolchains/\n▸ overlay writes: .vibes/changes\n▸ command guard: node, git, curl (denied: npm, rm -rf, ifconfig)\n▸ context: files(42) + notes(3) + history(7) → distilled(9)\n▸ checkpoint ⟶ #cpt-2025-08-22T14:10Z\n✔ agent sandbox ready — happy vibing`;
+    let i = 0;
+    function type(){
+      if(i < content.length){
+        termText.textContent += content.charAt(i);
+        i++;
+        setTimeout(type, 20);
+      }
+    }
+    type();
+
+    // GitHub button
+    document.getElementById('githubBtn').onclick = () => {
+      location.href = 'https://github.com/vibespaces';
+    };
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
